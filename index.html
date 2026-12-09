@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="eco">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭнергоИнтеллект — Диагностика знаний (6–9 классы)</title>
+  <style>
+    /* ==========================================================================
+       1. ЕДИНАЯ СИСТЕМА ДИЗАЙН-ТОКЕНОВ (ЦВЕТА, ШРИФТЫ, ГРАФИЧЕСКИЕ ОБОЛОЧКИ)
+       ========================================================================== */
+
+    /* ТЕМА 1 (ПО УМОЛЧАНИЮ): «ЭКО-ЛАБОРАТОРИЯ» — современный EdTech */
+    :root,
+    [data-theme="eco"] {
+      --font-heading: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      --font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+
+      --bg-page: #edf3f7;
+      --bg-pattern: radial-gradient(#cbd5e1 1px, transparent 1px);
+      --bg-pattern-size: 20px 20px;
+
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #102a43;
+      --text-muted: #486581;
+
+      --primary: #0b6e4f;
+      --primary-hover: #08523b;
+      --primary-light: #e6f4ef;
+      --primary-contrast: #ffffff;
+
+      --border-color: #bcccdc;
+      --border-width: 1px;
+      --input-border-width: 2px;
+      --radius-card: 14px;
+      --radius-elem: 8px;
+      --card-shadow: 0 6px 24px rgba(16, 42, 67, 0.08);
+      --focus-ring: #2680c2;
+
+      /* Бейджи уровней */
+      --lvl-basic-bg: #e0f2fe;
+      --lvl-basic-fg: #0369a1;
+      --lvl-adv-bg: #fef3c7;
+      --lvl-adv-fg: #92400e;
+      --lvl-cre-bg: #f3e8ff;
+      --lvl-cre-fg: #6b21a8;
+
+      /* Статусы */
+      --ok-bg: #dcfce7;
+      --ok-border: #15803d;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-border: #b91c1c;
+      --err-text: #7f1d1d;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+
+      --header-accent-bar: 6px solid var(--primary);
+      --ornament-display: none;
+    }
+
+    /* ТЕМА 2: «НАЦИОНАЛЬНЫЙ КОЛОРИТ (СПАДЧЫНА)» — лён, васильки, орнамент рушника */
+    [data-theme="national"] {
+      --font-heading: Georgia, "Times New Roman", Palatino, serif;
+      --font-body: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+
+      --bg-page: #f5efe6;
+      --bg-pattern: repeating-linear-gradient(
+        45deg,
+        rgba(30, 79, 163, 0.03) 0px,
+        rgba(30, 79, 163, 0.03) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+      --bg-pattern-size: auto;
+
+      --bg-card: #fffdf9;
+      --bg-subtle: #f9f5ee;
+      --text-main: #1d2d44;
+      --text-muted: #52606d;
+
+      --primary: #1e4fa3; /* Васильковый синий */
+      --primary-hover: #163b7a;
+      --primary-light: #e8f0fe;
+      --primary-contrast: #ffffff;
+
+      --border-color: #d6c7b2;
+      --border-width: 1px;
+      --input-border-width: 2px;
+      --radius-card: 12px;
+      --radius-elem: 8px;
+      --card-shadow: 0 6px 20px rgba(74, 55, 40, 0.09);
+      --focus-ring: #b8292f;
+
+      --lvl-basic-bg: #e8f0fe;
+      --lvl-basic-fg: #1e4fa3;
+      --lvl-adv-bg: #fef3c7;
+      --lvl-adv-fg: #854d0e;
+      --lvl-cre-bg: #fde8e8;
+      --lvl-cre-fg: #9b1c1c;
+
+      --ok-bg: #e3f5ea;
+      --ok-border: #1b6b43;
+      --ok-text: #134e31;
+      --err-bg: #fde8e8;
+      --err-border: #b8292f;
+      --err-text: #7f1d1d;
+      --warn-bg: #fdf6e7;
+      --warn-border: #b45309;
+      --warn-text: #78350f;
+
+      --header-accent-bar: 6px solid #b8292f;
+      --ornament-display: block;
+    }
+
+    /* ТЕМА 3: «КИБЕР-АУДИТ (ТЁМНАЯ)» — диспетчерская умной энергосети */
+    [data-theme="dark"] {
+      --font-heading: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: "Consolas", "Lucida Console", monospace;
+
+      --bg-page: #0f172a;
+      --bg-pattern: linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      --bg-pattern-size: 28px 28px;
+
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-light: rgba(16, 185, 129, 0.14);
+      --primary-contrast: #06281e;
+
+      --border-color: #334155;
+      --border-width: 1px;
+      --input-border-width: 2px;
+      --radius-card: 12px;
+      --radius-elem: 8px;
+      --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      --focus-ring: #38bdf8;
+
+      --lvl-basic-bg: rgba(56, 189, 248, 0.18);
+      --lvl-basic-fg: #7dd3fc;
+      --lvl-adv-bg: rgba(251, 191, 36, 0.18);
+      --lvl-adv-fg: #fcd34d;
+      --lvl-cre-bg: rgba(192, 132, 252, 0.18);
+      --lvl-cre-fg: #e9d5ff;
+
+      --ok-bg: rgba(22, 163, 74, 0.2);
+      --ok-border: #22c55e;
+      --ok-text: #bbf7d0;
+      --err-bg: rgba(220, 38, 38, 0.22);
+      --err-border: #f87171;
+      --err-text: #fecaca;
+      --warn-bg: rgba(217, 119, 6, 0.2);
+      --warn-border: #fbbf24;
+      --warn-text: #fde68a;
+
+      --header-accent-bar: 6px solid var(--primary);
+      --ornament-display: none;
+    }
+
+    /* ТЕМА 4: «ЭНЕРГО-КОМИКС (ПОП-АРТ)» — игровая оболочка в стиле графической новеллы */
+    [data-theme="comic"] {
+      --font-heading: "Trebuchet MS", "Arial Black", Impact, sans-serif;
+      --font-body: "Trebuchet MS", Verdana, "Segoe UI", sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+
+      --bg-page: #fef08a;
+      --bg-pattern: radial-gradient(rgba(17, 24, 39, 0.14) 1.5px, transparent 1.5px);
+      --bg-pattern-size: 14px 14px;
+
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #111827;
+      --text-muted: #374151;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #dbeafe;
+      --primary-contrast: #ffffff;
+
+      --border-color: #111827;
+      --border-width: 3px;
+      --input-border-width: 3px;
+      --radius-card: 6px;
+      --radius-elem: 4px;
+      --card-shadow: 6px 6px 0px #111827;
+      --focus-ring: #ea580c;
+
+      --lvl-basic-bg: #bae6fd;
+      --lvl-basic-fg: #0c4a6e;
+      --lvl-adv-bg: #fed7aa;
+      --lvl-adv-fg: #7c2d12;
+      --lvl-cre-bg: #fbcfe8;
+      --lvl-cre-fg: #831843;
+
+      --ok-bg: #bbf7d0;
+      --ok-border: #111827;
+      --ok-text: #14532d;
+      --err-bg: #fecaca;
+      --err-border: #111827;
+      --err-text: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-border: #111827;
+      --warn-text: #78350f;
+
+      --header-accent-bar: 3px solid #111827;
+      --ornament-display: none;
+    }
+
+    /* ==========================================================================
+       2. БАЗОВЫЕ СТИЛИ И РАСКЛАДКА
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-size: var(--bg-pattern-size);
+      color: var(--text-main);
+      line-height: 1.55;
+      font-size: 17px;
+      padding: 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      letter-spacing: 0.01em;
+    }
+
+    /* Национальный орнамент-бордюр (отображается только в теме «Спадчына») */
+    .national-ribbon {
+      display: var(--ornament-display);
+      height: 14px;
+      width: 100%;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      border: 1px solid #d6c7b2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M14 1 L20 7 L14 13 L8 7 Z' fill='none' stroke='%23b8292f' stroke-width='2'/%3E%3Ccircle cx='14' cy='7' r='2' fill='%23b8292f'/%3E%3Cpath d='M0 7 L4 7 M24 7 L28 7' stroke='%23b8292f' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* Шапка приложения с селектором тем */
+    .app-header {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 18px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--card-shadow);
+      border: var(--border-width) solid var(--border-color);
+      border-left: var(--header-accent-bar);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .app-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 6px 10px;
+      border-radius: var(--radius-elem);
+      border: 1px solid var(--border-color);
+    }
+
+    .theme-switcher-wrap label {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .theme-select {
+      width: auto !important;
+      padding: 5px 10px !important;
+      font-size: 0.88rem !important;
+      border-width: 1px !important;
+    }
+
+    /* Карточки */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      border: var(--border-width) solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Методическое и безопасное уведомления */
+    .method-notice {
+      background: var(--warn-bg);
+      border: var(--input-border-width) solid var(--warn-border);
+      border-left-width: 6px;
+      color: var(--warn-text);
+      padding: 14px 16px;
+      border-radius: var(--radius-elem);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .safety-notice {
+      background: var(--primary-light);
+      border: var(--input-border-width) solid var(--primary);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-elem);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    /* Формы */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: var(--font-body);
+      border: var(--input-border-width) solid var(--border-color);
+      border-radius: var(--radius-elem);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus,
+    button:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-color: var(--focus-ring);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      border-radius: var(--radius-elem);
+      border: var(--input-border-width) solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.08s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-contrast);
+      border-color: var(--border-color);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* Ошибки */
+    .error-msg {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: var(--input-border-width) solid var(--err-border);
+      padding: 10px 14px;
+      border-radius: var(--radius-elem);
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* Верхняя панель теста и прогресс */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Бейджи */
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid currentColor;
+    }
+
+    .badge-basic {
+      background: var(--lvl-basic-bg);
+      color: var(--lvl-basic-fg);
+    }
+
+    .badge-advanced {
+      background: var(--lvl-adv-bg);
+      color: var(--lvl-adv-fg);
+    }
+
+    .badge-creative {
+      background: var(--lvl-cre-bg);
+      color: var(--lvl-cre-fg);
+    }
+
+    .task-ref {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+    }
+
+    /* Варианты ответов */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: var(--input-border-width) solid var(--border-color);
+      border-radius: var(--radius-elem);
+      cursor: pointer;
+      background: var(--bg-subtle);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: var(--bg-card);
+    }
+
+    .option-item input {
+      margin-top: 4px;
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-item.correct-choice {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .option-item.wrong-choice {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .numeric-box {
+      max-width: 340px;
+    }
+
+    .numeric-box input {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .numeric-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Обратная связь */
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-elem);
+      border: var(--input-border-width) solid;
+      border-left-width: 6px;
+    }
+
+    .feedback-box.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback-box.err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    /* Итоги и таблица */
+    .verdict-banner {
+      padding: 18px 20px;
+      border-radius: var(--radius-elem);
+      margin-bottom: 20px;
+      border: var(--input-border-width) solid;
+    }
+
+    .verdict-pass {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .verdict-fail {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .verdict-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      padding: 12px;
+      border: var(--border-width) solid var(--border-color);
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+    }
+
+    .reflection-section {
+      background: var(--bg-subtle);
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-elem);
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .reflection-section h3 {
+      margin-top: 0;
+      font-size: 1.15rem;
+    }
+
+    .history-list {
+      margin-top: 16px;
+      font-size: 0.92rem;
+    }
+
+    .history-item {
+      padding: 10px 12px;
+      border: var(--border-width) solid var(--border-color);
+      border-radius: var(--radius-elem);
+      margin-bottom: 8px;
+      background: var(--bg-subtle);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px;
+        font-size: 16px;
+      }
+      .card, .app-header {
+        padding: 16px;
+      }
+      th, td {
+        padding: 8px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Декоративная лента орнамента для темы «Национальный колорит» -->
+    <div class="national-ribbon" aria-hidden="true"></div>
+
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">ЭнергоИнтеллект</h1>
+        <p class="app-subtitle">Разноуровневая диагностика знаний по экономии энергоресурсов (6–9 классы)</p>
+      </div>
+
+      <div class="header-controls">
+        <div id="headerStudentBadge" class="task-ref hidden" aria-live="polite"></div>
+        <div class="theme-switcher-wrap">
+          <label for="themeSelector">Оформление:</label>
+          <select id="themeSelector" class="theme-select" aria-label="Выбор графической темы приложения">
+            <option value="eco">Эко-лаборатория</option>
+            <option value="national">Национальный колорит</option>
+            <option value="dark">Кибер-аудит (тёмная)</option>
+            <option value="comic">Энерго-комикс</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         ЭКРАН 1: СТАРТОВЫЙ ЭКРАН
+         ====================================================================== -->
+    <main id="screenStart" class="card" aria-labelledby="startHeading">
+      <h2 id="startHeading" style="margin-top: 0;">Настройка диагностики</h2>
+
+      <div class="method-notice" role="note">
+        <strong>Методическое примечание:</strong> Все числовые данные — учебные модели. Результат является расчётной оценкой, а не фактическими показателями школы или семьи.
+      </div>
+
+      <div class="safety-notice" role="note">
+        <strong>Правило безопасности:</strong> Учащиеся не вскрывают электроприборы, розетки и щиты, не регулируют отопление и сантехнику самостоятельно. При выявлении неисправности следует сообщить учителю или ответственному взрослому.
+      </div>
+
+      <div class="form-group">
+        <label for="studentName">ФИО учащегося (и класс) <span aria-hidden="true">*</span></label>
+        <input
+          type="text"
+          id="studentName"
+          placeholder="Например: Иванов Алексей, 8 «А»"
+          autocomplete="off"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="levelMode">Режим прохождения (уровни заданий по пособию)</label>
+        <select id="levelMode">
+          <option value="all">Все уровни (базовый + повышенный + творческий)</option>
+          <option value="basic">Только базовый уровень (задания 1–4, зачёт ≥ 60%)</option>
+          <option value="basic_advanced">Базовый + повышенный уровни (задания 1–9)</option>
+        </select>
+      </div>
+
+      <div id="startError" class="error-msg hidden" role="alert"></div>
+
+      <div class="btn-group">
+        <button type="button" id="btnStart" class="btn btn-primary">Начать тестирование</button>
+        <button type="button" id="btnToggleHistory" class="btn btn-secondary">Журнал попыток на этом ПК</button>
+      </div>
+
+      <section id="historyPanel" class="history-list hidden" aria-label="Сохранённые протоколы">
+        <h3>Сохранённые результаты (localStorage)</h3>
+        <div id="historyContainer"></div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         ЭКРАН 2: ПРОХОЖДЕНИЕ ТЕСТА
+         ====================================================================== -->
+    <section id="screenQuiz" class="card hidden" aria-labelledby="questionText">
+      <div class="quiz-topbar">
+        <span id="questionCounter">Вопрос 1 из 12</span>
+        <span id="scoreCounter">Набрано баллов: 0</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-meta">
+        <span id="levelBadge" class="badge badge-basic">Базовый уровень</span>
+        <span id="taskRefText" class="task-ref">Задание 1</span>
+        <span id="pointsBadge" class="task-ref">• Макс. баллов: 2</span>
+      </div>
+
+      <p id="questionText" class="question-text"></p>
+
+      <form id="answerForm" novalidate>
+        <div id="answerContainer"></div>
+
+        <div id="quizError" class="error-msg hidden" role="alert"></div>
+
+        <div id="feedbackBox" class="feedback-box hidden" aria-live="polite">
+          <div id="feedbackTitle" class="feedback-title"></div>
+          <div id="feedbackExplanation"></div>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" id="btnSubmitAnswer" class="btn btn-primary">Ответить</button>
+          <button type="button" id="btnNextQuestion" class="btn btn-primary hidden">Следующий вопрос</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================================================================
+         ЭКРАН 3: ИТОГОВЫЙ ЭКРАН, РЕФЛЕКСИЯ И ПРОТОКОЛ
+         ====================================================================== -->
+    <section id="screenResult" class="card hidden" aria-labelledby="resultHeading">
+      <h2 id="resultHeading" style="margin-top: 0;">Итоги диагностики</h2>
+
+      <div class="method-notice" role="note">
+        Все числовые данные — учебные модели. Результат является расчётной оценкой, а не фактическими показателями школы или семьи.
+      </div>
+
+      <div id="verdictBanner" class="verdict-banner">
+        <h2 id="verdictTitle">Вердикт</h2>
+        <p id="verdictSummary" style="margin: 0;"></p>
+      </div>
+
+      <table aria-label="Результаты по уровням сложности">
+        <thead>
+          <tr>
+            <th>Уровень сложности</th>
+            <th>Набрано баллов</th>
+            <th>Процент</th>
+            <th>Порог зачёта</th>
+            <th>Статус уровня</th>
+          </tr>
+        </thead>
+        <tbody id="levelBreakdownBody"></tbody>
+      </table>
+
+      <!-- Блок рефлексии по п. 2.1 методического пособия -->
+      <div class="reflection-section">
+        <h3>Рефлексия по итогам работы (п. 2.1 пособия)</h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0;">
+          Заполните краткие выводы перед сохранением итогового протокола (ответы автоматически включаются в файл протокола).
+        </p>
+
+        <div class="form-group">
+          <label for="reflEstablished">1. Что установлено?</label>
+          <textarea id="reflEstablished" placeholder="Например: наибольший расход электроэнергии в модели даёт освещение при длительной работе..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="reflDataBasis">2. На каких данных основан вывод?</label>
+          <textarea id="reflDataBasis" placeholder="Например: на учебных расчётах по формуле E = P × t / 1000 и сравнении сценариев..."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="reflUnknown">3. Что осталось неизвестным?</label>
+          <textarea id="reflUnknown" placeholder="Например: фактическое время работы приборов в реальном кабинете и реальная площадь помещений..."></textarea>
+        </div>
+      </div>
+
+      <div id="protocolStatus" class="feedback-box ok hidden" style="margin-top: 16px;" aria-live="polite"></div>
+
+      <div class="btn-group">
+        <button type="button" id="btnSaveStorage" class="btn btn-primary">Сохранить протокол (с рефлексией)</button>
+        <button type="button" id="btnDownloadJson" class="btn btn-secondary">Скачать протокол (.json)</button>
+        <button type="button" id="btnDownloadTxt" class="btn btn-secondary">Скачать протокол (.txt)</button>
+        <button type="button" id="btnRestart" class="btn btn-secondary">Пройти заново</button>
+      </div>
+    </section>
+
+    <div class="national-ribbon" style="margin-top: 12px;" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* ==========================================================================
+       1. СЛОЙ ДАННЫХ (БАНК ВОПРОСОВ И КОНФИГУРАЦИЯ УРОВНЕЙ)
+       ========================================================================== */
+
+    const METHODICAL_DISCLAIMER =
+      "Все числовые данные — учебные модели. Результат является расчётной оценкой, а не фактическими показателями школы или семьи.";
+
+    const LEVEL_META = {
+      basic: {
+        key: "basic",
+        title: "Базовый уровень",
+        badgeClass: "badge-basic",
+        passThreshold: 60
+      },
+      advanced: {
+        key: "advanced",
+        title: "Повышенный уровень",
+        badgeClass: "badge-advanced",
+        passThreshold: 70
+      },
+      creative: {
+        key: "creative",
+        title: "Творческий / исследовательский",
+        badgeClass: "badge-creative",
+        passThreshold: 80
+      }
+    };
+
+    const QUESTIONS_BANK = [
+      /* -------------------- БАЗОВЫЙ УРОВЕНЬ (Задания 1–4) -------------------- */
+      {
+        id: "q_basic_1",
+        level: "basic",
+        taskRef: "Задание 1 «Энергетический детектив»",
+        type: "single",
+        text: "После урока в пустом кабинете информатики остались включёнными два компьютера, проектор и верхнее освещение, хотя на улице светло. Какое действие учащегося является правильным и безопасным?",
+        options: [
+          "Самостоятельно обесточить кабинет через электрический щиток в коридоре",
+          "Выключить освещение (если это разрешено правилами класса) и сообщить учителю о включённых компьютерах и проекторе",
+          "Выдернуть шнуры питания проектора и системных блоков из розеток",
+          "Оставить всё как есть, так как техника сама перейдёт в спящий режим через несколько часов"
+        ],
+        correct: 1,
+        points: 2,
+        explanation:
+          "Согласно Заданию 1 и разделу 9 (Безопасность), учащиеся не вмешиваются в электросеть и не отключают проекционное/сетевое оборудование без разрешения: свет выключается по правилам кабинета, а о включённой технике сообщается учителю."
+      },
+      {
+        id: "q_basic_2",
+        level: "basic",
+        taskRef: "Задание 2 «Классифицируй ресурс»",
+        type: "multi",
+        text: "Выберите ВСЕ верные соответствия между наблюдаемой ситуацией в школе и энергоресурсом, который расходуется нерационально:",
+        options: [
+          "Капающий водопроводный кран → Вода",
+          "Открытое окно при работающем отоплении → Тепло",
+          "Включённый без необходимости монитор в пустом классе → Электроэнергия",
+          "Открытое окно при работающем отоплении → Вода"
+        ],
+        correct: [0, 1, 2],
+        points: 2,
+        explanation:
+          "По ориентиру Задания 2: неисправный кран ведёт к потерям воды, открытое окно при работающем отоплении — к потерям тепла, а работающий без необходимости монитор и свет — к лишнему расходу электроэнергии."
+      },
+      {
+        id: "q_basic_3",
+        level: "basic",
+        taskRef: "Задание 3 «Считаем время»",
+        type: "numeric",
+        text: "Компьютерный класс используется 4 урока в день, каждый урок длится 45 минут. Вычислите общее время работы класса в ЧАСАХ.",
+        options: null,
+        correct: 3,
+        tolerance: 0.01,
+        points: 2,
+        explanation:
+          "4 урока × 45 минут = 180 минут. Переводим в часы: 180 / 60 = 3 часа. Напомним: для расчёта расхода энергии одного времени недостаточно — требуется также мощность приборов."
+      },
+      {
+        id: "q_basic_4",
+        level: "basic",
+        taskRef: "Задание 4 «Памятка бережливого дня»",
+        type: "multi",
+        text: "Какие пункты МОЖНО включать в памятку для учащихся, которые последними выходят из учебного кабинета (с соблюдением требований безопасности)?",
+        options: [
+          "Убедиться, что верхний свет выключен при уходе из пустого кабинета",
+          "Плотно закрыть окна после проветривания с разрешения учителя",
+          "Подкрутить вентили на батареях отопления, если в классе жарко",
+          "Сообщить учителю, если обнаружен капающий кран или неисправный выключатель"
+        ],
+        correct: [0, 1, 3],
+        points: 2,
+        explanation:
+          "В Задании 4 прямо указано: памятка не должна включать ремонт, регулировку электросетей или отопления. Ученики могут выключить свет, закрыть окна после проветривания и сообщить взрослым о неисправности."
+      },
+
+      /* ------------------ ПОВЫШЕННЫЙ УРОВЕНЬ (Задания 5–9) ------------------ */
+      {
+        id: "q_adv_1",
+        level: "advanced",
+        taskRef: "Задание 5 «Сравни три лампы»",
+        type: "numeric",
+        text: "В учебной модели светодиодная лампа мощностью 8 Вт работает 5 часов в день в течение 30 дней. Рассчитайте расход электроэнергии (в кВт·ч) по формуле E = P × t / 1000.",
+        options: null,
+        correct: 1.2,
+        tolerance: 0.01,
+        points: 3,
+        explanation:
+          "Общее время: t = 5 ч × 30 дней = 150 ч. Расход светодиодной лампы: E = 8 × 150 / 1000 = 1,2 кВт·ч (для сравнения: люминесцентная 15 Вт потребит 2,25 кВт·ч, а лампа накаливания 60 Вт — 9 кВт·ч)."
+      },
+      {
+        id: "q_adv_2",
+        level: "advanced",
+        taskRef: "Задание 6 «Режим ожидания»",
+        type: "numeric",
+        text: "Условный бытовой прибор потребляет 3 Вт в режиме ожидания 20 часов в сутки в течение 30 дней. Вычислите расход электроэнергии за этот период в кВт·ч.",
+        options: null,
+        correct: 1.8,
+        tolerance: 0.01,
+        points: 3,
+        explanation:
+          "Переводим мощность в киловатты: 3 Вт = 0,003 кВт. Время работы в режиме ожидания: 20 ч × 30 дней = 600 ч. Расход: 0,003 кВт × 600 ч = 1,8 кВт·ч."
+      },
+      {
+        id: "q_adv_3",
+        level: "advanced",
+        taskRef: "Задание 7 «Таблица энергоаудита»",
+        type: "numeric",
+        text: "По данным учебной таблицы энергоаудита: компьютер (0,12 кВт) работает 3 ч, проектор (0,25 кВт) — 2 ч, освещение (0,18 кВт) — 5 ч. Рассчитайте ИТОГОВЫЙ расход электроэнергии всех трёх позиций (в кВт·ч).",
+        options: null,
+        correct: 1.76,
+        tolerance: 0.01,
+        points: 3,
+        explanation:
+          "Компьютер: 0,12 × 3 = 0,36 кВт·ч; проектор: 0,25 × 2 = 0,50 кВт·ч; освещение: 0,18 × 5 = 0,90 кВт·ч. Итого: 0,36 + 0,50 + 0,90 = 1,76 кВт·ч."
+      },
+      {
+        id: "q_adv_4",
+        level: "advanced",
+        taskRef: "Задание 8 «Найди ошибку»",
+        type: "single",
+        text: "В электронной таблице указаны мощность 0,5 кВт и время 4 часа, но формула выводит результат 20 кВт·ч. Каков правильный результат и что могло вызвать ошибку?",
+        options: [
+          "Правильный результат — 2 кВт·ч; ошибка могла возникнуть из-за лишнего множителя 10, неверной ссылки на ячейку или ошибки единиц измерения",
+          "Правильный результат — 200 кВт·ч; нужно умножить мощность на время и разделить на 1000",
+          "Правильный результат — 0,125 кВт·ч; мощность следовало разделить на время",
+          "Формула работает верно, так как 0,5 кВт = 500 Вт, а 500 × 4 = 20 кВт·ч"
+        ],
+        correct: 0,
+        points: 3,
+        explanation:
+          "По формуле E = P × t при P в кВт и t в часах: 0,5 кВт × 4 ч = 2 кВт·ч. Значение 20 кВт·ч в 10 раз больше верного — типичные причины: опечатка в исходных данных, лишний коэффициент или ссылка на неверную ячейку."
+      },
+      {
+        id: "q_adv_5",
+        level: "advanced",
+        taskRef: "Задание 9 «Диаграмма и вывод»",
+        type: "multi",
+        text: "Условный недельный расход трёх кабинетов составил: кабинет А — 18 кВт·ч, кабинет Б — 23 кВт·ч, кабинет В — 16 кВт·ч. Какие выводы и ограничения анализа являются корректными?",
+        options: [
+          "Наибольший условный расход зафиксирован в кабинете Б (23 кВт·ч)",
+          "Только по этим трём числам нельзя утверждать, что в кабинете Б нарушают правила экономии",
+          "Для корректного сравнения нужны данные о площади кабинетов, количестве техники и расписании занятий",
+          "Кабинет В однозначно работает эффективнее всех, потому что его сумма меньше"
+        ],
+        correct: [0, 1, 2],
+        points: 3,
+        explanation:
+          "Из Задания 9: абсолютное значение выше у кабинета Б, но причину нельзя определить без сопоставимых условий — расписания, числа компьютеров, площади и времени использования."
+      },
+
+      /* ----------- ТВОРЧЕСКИЙ / ИССЛЕДОВАТЕЛЬСКИЙ УРОВЕНЬ (Задания 10–14) ----------- */
+      {
+        id: "q_cre_1",
+        level: "creative",
+        taskRef: "Задание 10 «Алгоритм дежурного»",
+        type: "single",
+        text: "При проектировании алгоритма (блок-схемы) действий дежурного после окончания уроков в кабинете информатики какое ветвление является методически и технически корректным?",
+        options: [
+          "Если в кабинете никого нет И естественного освещения достаточно → выключить верхний свет; иначе → уточнить у учителя",
+          "Если системный блок шумит → открыть корпус и очистить вентилятор от пыли",
+          "Если батарея холодная → самостоятельно открыть запорный вентиль на стояке",
+          "Если сервер или сетевой коммутатор мигает → отключить его от сети"
+        ],
+        correct: 0,
+        points: 4,
+        explanation:
+          "Задание 10 требует строить ветвления «если — то — иначе» только для безопасных действий ученика (проверка освещения, окон, напоминание), исключая вскрытие корпусов, отключение сетевого оборудования и регулировку инженерных систем."
+      },
+      {
+        id: "q_cre_2",
+        level: "creative",
+        taskRef: "Задание 11 «Цифровой калькулятор»",
+        type: "multi",
+        text: "Какие обязательные элементы необходимо предусмотреть при разработке цифрового калькулятора расхода энергии по методическому пособию?",
+        options: [
+          "Проверку корректности входных данных (защита от отрицательных и нечисловых значений мощности и времени)",
+          "Явное указание единиц измерения (Вт или кВт, часы, кВт·ч)",
+          "Пояснение пользователю, что полученный результат является расчётной оценкой, а не показанием счётчика",
+          "Автоматическую передачу персональных данных семьи в облачный сервис без согласия"
+        ],
+        correct: [0, 1, 2],
+        points: 4,
+        explanation:
+          "В Задании 11 и разделе 9 закреплены: валидация ввода, контроль единиц измерения, пометка о расчётном характере модели и запрет на сбор персональных данных без согласия."
+      },
+      {
+        id: "q_cre_3",
+        level: "creative",
+        taskRef: "Задания 12–14 «Инициатива, инфографика и исследование»",
+        type: "multi",
+        text: "Вы готовите паспорт школьной эко-инициативы или отчёт по семейному мини-исследованию. Какие требования обеспечивают достоверность и этичность работы?",
+        options: [
+          "Отделять наблюдаемые факты от предположений и указывать источник данных (например, паспортную мощность прибора)",
+          "Указывать ограничения модели и пометку, что учебные расчёты являются условными",
+          "Согласовывать школьные инициативы и маршруты обследования с учителем и администрацией, не ухудшая условия обучения",
+          "Самостоятельно подключать измерительные приборы к школьному электрощитку для получения «точных» данных"
+        ],
+        correct: [0, 1, 2],
+        points: 4,
+        explanation:
+          "По Заданиям 12–14 и принципам пособия (раздел 1.2): любое исследование опирается на разграничение фактов и гипотез, согласование со взрослыми, сохранение комфортных условий обучения и полный запрет на вмешательство в электросети."
+      }
+    ];
+
+    /* ==========================================================================
+       2. УПРАВЛЕНИЕ ТЕМАМИ ОФОРМЛЕНИЯ
+       ========================================================================== */
+    const THEME_STORAGE_KEY = "energointellect_ui_theme_v1";
+    const themeSelector = document.getElementById("themeSelector");
+
+    function applyTheme(themeName) {
+      const allowed = ["eco", "national", "dark", "comic"];
+      const safeTheme = allowed.includes(themeName) ? themeName : "eco";
+      document.documentElement.setAttribute("data-theme", safeTheme);
+      themeSelector.value = safeTheme;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, safeTheme);
+      } catch (e) {
+        // Игнорируем в режиме строгой приватности
+      }
+    }
+
+    (function initTheme() {
+      let saved = "eco";
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY) || "eco";
+      } catch (e) {
+        saved = "eco";
+      }
+      applyTheme(saved);
+    })();
+
+    themeSelector.addEventListener("change", (e) => {
+      applyTheme(e.target.value);
+    });
+
+    /* ==========================================================================
+       3. СЛОЙ БИЗНЕС-ЛОГИКИ И СОСТОЯНИЯ ПРИЛОЖЕНИЯ
+       ========================================================================== */
+
+    const STORAGE_KEY = "energointellect_protocols_v1";
+
+    const state = {
+      studentName: "",
+      levelMode: "all",
+      activeQuestions: [],
+      currentIndex: 0,
+      answersLog: [],
+      isCurrentAnswered: false,
+      finishedAt: null,
+      lastResultSummary: null
+    };
+
+    function filterQuestionsByMode(mode) {
+      if (mode === "basic") {
+        return QUESTIONS_BANK.filter((q) => q.level === "basic");
+      }
+      if (mode === "basic_advanced") {
+        return QUESTIONS_BANK.filter((q) => q.level === "basic" || q.level === "advanced");
+      }
+      return [...QUESTIONS_BANK];
+    }
+
+    function parseNumericInput(raw) {
+      if (typeof raw !== "string") return NaN;
+      const normalized = raw.trim().replace(/\s+/g, "").replace(",", ".");
+      if (normalized === "") return NaN;
+      return Number(normalized);
+    }
+
+    function evaluateQuestionAnswer(question, rawInput) {
+      if (question.type === "single") {
+        if (rawInput === null || rawInput === undefined || Number.isNaN(rawInput)) {
+          return { valid: false, error: "Пожалуйста, выберите один из вариантов ответа." };
+        }
+        const isCorrect = rawInput === question.correct;
+        return {
+          valid: true,
+          isCorrect,
+          earnedPoints: isCorrect ? question.points : 0,
+          userAnswerText: question.options[rawInput] || ""
+        };
+      }
+
+      if (question.type === "numeric") {
+        const num = parseNumericInput(rawInput);
+        if (!Number.isFinite(num)) {
+          return {
+            valid: false,
+            error: "Введите корректное числовое значение (например: 3 или 1,76)."
+          };
+        }
+        const tol = typeof question.tolerance === "number" ? question.tolerance : 0.01;
+        const isCorrect = Math.abs(num - question.correct) <= tol;
+        return {
+          valid: true,
+          isCorrect,
+          earnedPoints: isCorrect ? question.points : 0,
+          userAnswerText: String(num).replace(".", ",")
+        };
+      }
+
+      if (question.type === "multi") {
+        if (!Array.isArray(rawInput) || rawInput.length === 0) {
+          return { valid: false, error: "Выберите хотя бы один вариант ответа." };
+        }
+        const sortedUser = [...rawInput].sort((a, b) => a - b);
+        const sortedCorrect = [...question.correct].sort((a, b) => a - b);
+        const isCorrect =
+          sortedUser.length === sortedCorrect.length &&
+          sortedUser.every((val, idx) => val === sortedCorrect[idx]);
+
+        return {
+          valid: true,
+          isCorrect,
+          earnedPoints: isCorrect ? question.points : 0,
+          userAnswerText: sortedUser.map((i) => question.options[i]).join("; ")
+        };
+      }
+
+      return { valid: false, error: "Неподдерживаемый тип вопроса." };
+    }
+
+    function calculateFinalReport() {
+      const levelsPresent = ["basic", "advanced", "creative"].filter((lvlKey) =>
+        state.activeQuestions.some((q) => q.level === lvlKey)
+      );
+
+      const breakdown = levelsPresent.map((lvlKey) => {
+        const meta = LEVEL_META[lvlKey];
+        const logs = state.answersLog.filter((item) => item.level === lvlKey);
+        const earned = logs.reduce((acc, item) => acc + item.earnedPoints, 0);
+        const max = logs.reduce((acc, item) => acc + item.maxPoints, 0);
+        const percent = max > 0 ? Math.round((earned / max) * 1000) / 10 : 0;
+        const passed = percent >= meta.passThreshold;
+
+        return {
+          level: lvlKey,
+          title: meta.title,
+          earned,
+          max,
+          percent,
+          threshold: meta.passThreshold,
+          passed
+        };
+      });
+
+      const totalEarned = breakdown.reduce((acc, b) => acc + b.earned, 0);
+      const totalMax = breakdown.reduce((acc, b) => acc + b.max, 0);
+      const totalPercent = totalMax > 0 ? Math.round((totalEarned / totalMax) * 1000) / 10 : 0;
+      const overallPassed = breakdown.length > 0 && breakdown.every((b) => b.passed);
+
+      return {
+        breakdown,
+        totalEarned,
+        totalMax,
+        totalPercent,
+        overallPassed,
+        verdictLabel: overallPassed ? "ЗАЧЁТ" : "НЕЗАЧЁТ"
+      };
+    }
+
+    function buildProtocolFilename(extension) {
+      const now = state.finishedAt ? new Date(state.finishedAt) : new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+
+      const firstWord = (state.studentName || "Учащийся")
+        .trim()
+        .split(/\s+/)[0]
+        .replace(/[^а-яА-ЯёЁa-zA-Z0-9_-]/g, "");
+
+      const safeSurname = firstWord || "Учащийся";
+      return `energointellect_${yyyy}-${mm}-${dd}_${safeSurname}.${extension}`;
+    }
+
+    function buildProtocolPayload() {
+      const report = state.lastResultSummary || calculateFinalReport();
+      const nowIso = state.finishedAt || new Date().toISOString();
+      const formattedDate = new Date(nowIso).toLocaleString("ru-RU");
+
+      return {
+        app: "ЭнергоИнтеллект (6–9 классы)",
+        disclaimer: METHODICAL_DISCLAIMER,
+        studentName: state.studentName,
+        mode: state.levelMode,
+        dateTimeISO: nowIso,
+        dateTimeFormatted: formattedDate,
+        scoresByLevel: report.breakdown,
+        totalScore: {
+          earned: report.totalEarned,
+          max: report.totalMax,
+          percent: report.totalPercent
+        },
+        verdict: report.verdictLabel,
+        reflection: {
+          whatEstablished: document.getElementById("reflEstablished").value.trim(),
+          dataBasis: document.getElementById("reflDataBasis").value.trim(),
+          whatRemainedUnknown: document.getElementById("reflUnknown").value.trim()
+        },
+        answersDetail: state.answersLog
+      };
+    }
+
+    /* ==========================================================================
+       4. СЛОЙ ПОЛЬЗОВАТЕЛЬСКОГО ИНТЕРФЕЙСА (UI)
+       ========================================================================== */
+
+    const elScreenStart = document.getElementById("screenStart");
+    const elScreenQuiz = document.getElementById("screenQuiz");
+    const elScreenResult = document.getElementById("screenResult");
+    const elHeaderStudentBadge = document.getElementById("headerStudentBadge");
+
+    function showScreen(screenEl) {
+      elScreenStart.classList.add("hidden");
+      elScreenQuiz.classList.add("hidden");
+      elScreenResult.classList.add("hidden");
+      screenEl.classList.remove("hidden");
+    }
+
+    function showError(el, message) {
+      if (!message) {
+        el.textContent = "";
+        el.classList.add("hidden");
+      } else {
+        el.textContent = message;
+        el.classList.remove("hidden");
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const currentNum = state.currentIndex + 1;
+      const currentScore = state.answersLog.reduce((s, a) => s + a.earnedPoints, 0);
+
+      state.isCurrentAnswered = false;
+      showError(document.getElementById("quizError"), "");
+
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+      feedbackBox.classList.remove("ok", "err");
+
+      document.getElementById("btnSubmitAnswer").classList.remove("hidden");
+      document.getElementById("btnNextQuestion").classList.add("hidden");
+
+      document.getElementById("questionCounter").textContent = `Вопрос ${currentNum} из ${total}`;
+      document.getElementById("scoreCounter").textContent = `Набрано баллов: ${currentScore}`;
+
+      const progressPct = Math.round(((currentNum - 1) / total) * 100);
+      document.getElementById("progressFill").style.width = `${progressPct}%`;
+      document.getElementById("progressBar").setAttribute("aria-valuenow", String(progressPct));
+
+      const lvlMeta = LEVEL_META[q.level];
+      const badge = document.getElementById("levelBadge");
+      badge.textContent = lvlMeta.title;
+      badge.className = `badge ${lvlMeta.badgeClass}`;
+
+      document.getElementById("taskRefText").textContent = q.taskRef;
+      document.getElementById("pointsBadge").textContent = `• Макс. баллов: ${q.points}`;
+      document.getElementById("questionText").textContent = q.text;
+
+      const container = document.getElementById("answerContainer");
+      container.innerHTML = "";
+
+      if (q.type === "single" || q.type === "multi") {
+        const inputType = q.type === "single" ? "radio" : "checkbox";
+        const list = document.createElement("div");
+        list.className = "options-list";
+        if (q.type === "single") {
+          list.setAttribute("role", "radiogroup");
+        }
+
+        q.options.forEach((optText, idx) => {
+          const label = document.createElement("label");
+          label.className = "option-item";
+          label.dataset.index = String(idx);
+
+          const input = document.createElement("input");
+          input.type = inputType;
+          input.name = "quizOption";
+          input.value = String(idx);
+
+          const span = document.createElement("span");
+          span.textContent = optText;
+
+          label.appendChild(input);
+          label.appendChild(span);
+          list.appendChild(label);
+        });
+
+        container.appendChild(list);
+      } else if (q.type === "numeric") {
+        const box = document.createElement("div");
+        box.className = "numeric-box";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = "numericAnswerInput";
+        input.inputMode = "decimal";
+        input.placeholder = "Введите число...";
+        input.setAttribute("aria-label", "Числовой ответ");
+
+        const hint = document.createElement("div");
+        hint.className = "numeric-hint";
+        hint.textContent = "Допустима запись через точку или запятую (точность ±0,01).";
+
+        box.appendChild(input);
+        box.appendChild(hint);
+        container.appendChild(box);
+        setTimeout(() => input.focus(), 30);
+      }
+    }
+
+    function collectUserAnswer(question) {
+      if (question.type === "single") {
+        const checked = document.querySelector('input[name="quizOption"]:checked');
+        return checked ? Number(checked.value) : null;
+      }
+      if (question.type === "multi") {
+        const checkedList = Array.from(document.querySelectorAll('input[name="quizOption"]:checked'));
+        return checkedList.map((el) => Number(el.value));
+      }
+      if (question.type === "numeric") {
+        const input = document.getElementById("numericAnswerInput");
+        return input ? input.value : "";
+      }
+      return null;
+    }
+
+    function lockAndHighlightAnswers(question, rawInput) {
+      if (question.type === "single" || question.type === "multi") {
+        const correctSet = new Set(
+          question.type === "single" ? [question.correct] : question.correct
+        );
+        const userSet = new Set(
+          question.type === "single" ? [rawInput] : rawInput
+        );
+
+        document.querySelectorAll(".option-item").forEach((item) => {
+          const idx = Number(item.dataset.index);
+          const inp = item.querySelector("input");
+          if (inp) inp.disabled = true;
+
+          if (correctSet.has(idx)) {
+            item.classList.add("correct-choice");
+          } else if (userSet.has(idx)) {
+            item.classList.add("wrong-choice");
+          }
+        });
+      } else if (question.type === "numeric") {
+        const input = document.getElementById("numericAnswerInput");
+        if (input) input.disabled = true;
+      }
+    }
+
+    function renderResultScreen() {
+      state.finishedAt = new Date().toISOString();
+      const report = calculateFinalReport();
+      state.lastResultSummary = report;
+
+      showScreen(elScreenResult);
+
+      const banner = document.getElementById("verdictBanner");
+      banner.className = `verdict-banner ${report.overallPassed ? "verdict-pass" : "verdict-fail"}`;
+
+      document.getElementById("verdictTitle").textContent =
+        `Итоговый вердикт: ${report.verdictLabel}`;
+      document.getElementById("verdictSummary").textContent =
+        `Учащийся: ${state.studentName}. Набрано ${report.totalEarned} из ${report.totalMax} баллов (${report.totalPercent}%).`;
+
+      const tbody = document.getElementById("levelBreakdownBody");
+      tbody.innerHTML = "";
+
+      report.breakdown.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${row.title}</strong></td>
+          <td>${row.earned} из ${row.max}</td>
+          <td>${row.percent}%</td>
+          <td>≥ ${row.threshold}%</td>
+          <td><strong>${row.passed ? "Зачёт" : "Незачёт"}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      saveProtocolToLocalStorage(false);
+    }
+
+    function saveProtocolToLocalStorage(showNotification) {
+      try {
+        const payload = buildProtocolPayload();
+        const existingRaw = localStorage.getItem(STORAGE_KEY);
+        const list = existingRaw ? JSON.parse(existingRaw) : [];
+
+        const idx = list.findIndex((item) => item.dateTimeISO === payload.dateTimeISO);
+        if (idx >= 0) {
+          list[idx] = payload;
+        } else {
+          list.unshift(payload);
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+        if (showNotification) {
+          const statusEl = document.getElementById("protocolStatus");
+          statusEl.textContent = `Протокол для «${payload.studentName}» сохранён в браузере (включая ответы рефлексии).`;
+          statusEl.classList.remove("hidden");
+        }
+      } catch (e) {
+        if (showNotification) {
+          const statusEl = document.getElementById("protocolStatus");
+          statusEl.textContent = "Не удалось сохранить в localStorage (возможно, режим инкогнито). Используйте скачивание файла.";
+          statusEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function formatProtocolAsText(p) {
+      const lines = [
+        "====================================================================",
+        "ПРОТОКОЛ ДИАГНОСТИКИ «ЭНЕРГОИНТЕЛЛЕКТ» (6–9 КЛАССЫ)",
+        "====================================================================",
+        `ВНИМАНИЕ: ${p.disclaimer}`,
+        "--------------------------------------------------------------------",
+        `Учащийся: ${p.studentName}`,
+        `Дата и время: ${p.dateTimeFormatted}`,
+        `Общий результат: ${p.totalScore.earned} из ${p.totalScore.max} баллов (${p.totalScore.percent}%)`,
+        `Итоговый вердикт: ${p.verdict}`,
+        "",
+        "РЕЗУЛЬТАТЫ ПО УРОВНЯМ СЛОЖНОСТИ:"
+      ];
+
+      p.scoresByLevel.forEach((lvl) => {
+        lines.push(
+          ` - ${lvl.title}: ${lvl.earned}/${lvl.max} баллов (${lvl.percent}%), порог ≥ ${lvl.threshold}% -> ${lvl.passed ? "ЗАЧЁТ" : "НЕЗАЧЁТ"}`
+        );
+      });
+
+      lines.push(
+        "",
+        "РЕФЛЕКСИЯ УЧАЩЕГОСЯ (п. 2.1 методического пособия):",
+        `1. Что установлено: ${p.reflection.whatEstablished || "(не заполнено)"}`,
+        `2. На каких данных основан вывод: ${p.reflection.dataBasis || "(не заполнено)"}`,
+        `3. Что осталось неизвестным: ${p.reflection.whatRemainedUnknown || "(не заполнено)"}`,
+        "",
+        "ДЕТАЛИЗАЦИЯ ОТВЕТОВ:"
+      );
+
+      p.answersDetail.forEach((ans, idx) => {
+        lines.push(
+          `${idx + 1}. [${ans.taskRef}] ${ans.isCorrect ? "ВЕРНО" : "НЕВЕРНО"} (${ans.earnedPoints}/${ans.maxPoints} б.) — Ответ учащегося: ${ans.userAnswerText}`
+        );
+      });
+
+      lines.push("====================================================================");
+      return lines.join("\n");
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById("historyContainer");
+      container.innerHTML = "";
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (e) {
+        list = [];
+      }
+
+      if (list.length === 0) {
+        container.textContent = "На этом компьютере пока нет сохранённых протоколов.";
+        return;
+      }
+
+      list.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = `
+          <div>
+            <strong>${item.studentName}</strong> (${item.dateTimeFormatted})<br/>
+            Баллы: ${item.totalScore.earned}/${item.totalScore.max} (${item.totalScore.percent}%) — <strong>${item.verdict}</strong>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    /* ==========================================================================
+       5. ОБРАБОТЧИКИ СОБЫТИЙ
+       ========================================================================== */
+
+    document.getElementById("btnStart").addEventListener("click", () => {
+      const nameInput = document.getElementById("studentName");
+      const nameVal = nameInput.value.trim();
+      const startError = document.getElementById("startError");
+
+      if (!nameVal) {
+        showError(startError, "Введите ФИО учащегося перед началом тестирования.");
+        nameInput.focus();
+        return;
+      }
+
+      showError(startError, "");
+      state.studentName = nameVal;
+      state.levelMode = document.getElementById("levelMode").value;
+      state.activeQuestions = filterQuestionsByMode(state.levelMode);
+      state.currentIndex = 0;
+      state.answersLog = [];
+      state.finishedAt = null;
+      state.lastResultSummary = null;
+
+      elHeaderStudentBadge.textContent = `Учащийся: ${state.studentName}`;
+      elHeaderStudentBadge.classList.remove("hidden");
+
+      showScreen(elScreenQuiz);
+      renderCurrentQuestion();
+    });
+
+    document.getElementById("btnToggleHistory").addEventListener("click", () => {
+      const panel = document.getElementById("historyPanel");
+      const isHidden = panel.classList.contains("hidden");
+      if (isHidden) {
+        renderHistoryList();
+        panel.classList.remove("hidden");
+      } else {
+        panel.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("answerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (state.isCurrentAnswered) return;
+
+      const q = state.activeQuestions[state.currentIndex];
+      const rawInput = collectUserAnswer(q);
+      const evaluation = evaluateQuestionAnswer(q, rawInput);
+      const quizError = document.getElementById("quizError");
+
+      if (!evaluation.valid) {
+        showError(quizError, evaluation.error);
+        return;
+      }
+
+      showError(quizError, "");
+      state.isCurrentAnswered = true;
+
+      state.answersLog.push({
+        questionId: q.id,
+        level: q.level,
+        taskRef: q.taskRef,
+        isCorrect: evaluation.isCorrect,
+        earnedPoints: evaluation.earnedPoints,
+        maxPoints: q.points,
+        userAnswerText: evaluation.userAnswerText
+      });
+
+      lockAndHighlightAnswers(q, rawInput);
+
+      const currentScore = state.answersLog.reduce((s, a) => s + a.earnedPoints, 0);
+      document.getElementById("scoreCounter").textContent = `Набрано баллов: ${currentScore}`;
+
+      const donePct = Math.round(((state.currentIndex + 1) / state.activeQuestions.length) * 100);
+      document.getElementById("progressFill").style.width = `${donePct}%`;
+      document.getElementById("progressBar").setAttribute("aria-valuenow", String(donePct));
+
+      const fbBox = document.getElementById("feedbackBox");
+      const fbTitle = document.getElementById("feedbackTitle");
+      const fbExpl = document.getElementById("feedbackExplanation");
+
+      fbBox.classList.remove("hidden", "ok", "err");
+      fbBox.classList.add(evaluation.isCorrect ? "ok" : "err");
+
+      if (evaluation.isCorrect) {
+        fbTitle.textContent = `Верно! (+${evaluation.earnedPoints} из ${q.points} б.) — ${q.taskRef}`;
+      } else {
+        let rightHint = "";
+        if (q.type === "numeric") {
+          rightHint = ` Правильный ответ: ${String(q.correct).replace(".", ",")}.`;
+        }
+        fbTitle.textContent = `Неверно (0 из ${q.points} б.) — ${q.taskRef}.${rightHint}`;
+      }
+
+      fbExpl.textContent = q.explanation;
+
+      document.getElementById("btnSubmitAnswer").classList.add("hidden");
+      const btnNext = document.getElementById("btnNextQuestion");
+      btnNext.textContent =
+        state.currentIndex + 1 < state.activeQuestions.length
+          ? "Следующий вопрос"
+          : "Завершить и перейти к итогам";
+      btnNext.classList.remove("hidden");
+      btnNext.focus();
+    });
+
+    document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      if (state.currentIndex + 1 < state.activeQuestions.length) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        renderResultScreen();
+      }
+    });
+
+    document.getElementById("btnSaveStorage").addEventListener("click", () => {
+      saveProtocolToLocalStorage(true);
+    });
+
+    document.getElementById("btnDownloadJson").addEventListener("click", () => {
+      saveProtocolToLocalStorage(false);
+      const payload = buildProtocolPayload();
+      const filename = buildProtocolFilename("json");
+      triggerDownload(JSON.stringify(payload, null, 2), filename, "application/json;charset=utf-8");
+    });
+
+    document.getElementById("btnDownloadTxt").addEventListener("click", () => {
+      saveProtocolToLocalStorage(false);
+      const payload = buildProtocolPayload();
+      const filename = buildProtocolFilename("txt");
+      triggerDownload(formatProtocolAsText(payload), filename, "text/plain;charset=utf-8");
+    });
+
+    document.getElementById("btnRestart").addEventListener("click", () => {
+      state.studentName = "";
+      state.levelMode = "all";
+      state.activeQuestions = [];
+      state.currentIndex = 0;
+      state.answersLog = [];
+      state.isCurrentAnswered = false;
+      state.finishedAt = null;
+      state.lastResultSummary = null;
+
+      document.getElementById("studentName").value = "";
+      document.getElementById("levelMode").value = "all";
+      document.getElementById("reflEstablished").value = "";
+      document.getElementById("reflDataBasis").value = "";
+      document.getElementById("reflUnknown").value = "";
+      document.getElementById("protocolStatus").classList.add("hidden");
+      document.getElementById("historyPanel").classList.add("hidden");
+      elHeaderStudentBadge.classList.add("hidden");
+      elHeaderStudentBadge.textContent = "";
+
+      showScreen(elScreenStart);
+      document.getElementById("studentName").focus();
+    });
+  </script>
+</body>
+</html>
